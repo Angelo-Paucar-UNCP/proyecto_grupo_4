@@ -1,0 +1,13 @@
+torch>=2.2
+numpy
+pillow
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest
+scikit-learn
+pandas
+matplotlib
+seaborn
+notebook

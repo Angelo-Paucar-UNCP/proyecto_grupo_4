@@ -1,0 +1,112 @@
+{
+ "nombre": "cnn_lentes",
+ "version": "1.0",
+ "equipo": "lentes",
+ "fecha": "2026-12-13",
+ "archivo": "cnn_lentes.pt",
+ "tarea": "clasificar un recorte del equipo como 'con' (0) o 'sin' (1)",
+ "salida": "prob_sin (0 a 1); umbral 0.5",
+ "entrada": {
+  "lado": 96,
+  "canales": 3,
+  "formato": "recorte RGB del equipo, reescalado a lado x lado"
+ },
+ "arquitectura": "CNN de 4 bloques (Conv-BN-ReLU-MaxPool), 16-32-64-64 filtros, promedio global y capa lineal",
+ "entrenamiento": {
+  "epocas": 12,
+  "optimizador": "AdamW lr 2e-3",
+  "semilla_modelo_entregado": 1,
+  "semillas_probadas": [
+   1,
+   2,
+   3
+  ],
+  "aumento": "volteo, brillo/contraste, escala de grises 30%",
+  "perdida": "BCE con peso de clase",
+  "seleccion": "mejor promedio de recall con/sin en valid"
+ },
+ "particion": "por grupo/escena, sin fugas entre train, valid y test; valid y test equilibrados con=sin",
+ "metrica_principal": "recall de 'sin' (dar por correcto un equipo ausente es el error costoso)",
+ "metricas_modelo_entregado": {
+  "valid": {
+   "n": 1664,
+   "acc": 0.6430288461538461,
+   "recall_sin": 0.7259615384615384,
+   "recall_con": 0.5600961538461539
+  },
+  "test": {
+   "n": 542,
+   "acc": 0.7066420664206642,
+   "recall_sin": 0.6383763837638377,
+   "recall_con": 0.7749077490774908
+  },
+  "externo": {
+   "n": 110,
+   "acc": 0.8545454545454545,
+   "recall_sin": 0.9454545454545454,
+   "recall_con": 0.7636363636363637
+  }
+ },
+ "metricas_promedio_3_semillas": {
+  "valid": {
+   "acc": {
+    "media": 0.641,
+    "desv": 0.013
+   },
+   "recall_sin": {
+    "media": 0.774,
+    "desv": 0.084
+   },
+   "recall_con": {
+    "media": 0.509,
+    "desv": 0.108
+   },
+   "n": 1664
+  },
+  "test": {
+   "acc": {
+    "media": 0.679,
+    "desv": 0.02
+   },
+   "recall_sin": {
+    "media": 0.675,
+    "desv": 0.088
+   },
+   "recall_con": {
+    "media": 0.683,
+    "desv": 0.103
+   },
+   "n": 542
+  },
+  "externo": {
+   "acc": {
+    "media": 0.785,
+    "desv": 0.099
+   },
+   "recall_sin": {
+    "media": 0.964,
+    "desv": 0.015
+   },
+   "recall_con": {
+    "media": 0.606,
+    "desv": 0.21
+   },
+   "n": 110
+  }
+ },
+ "fuentes_de_datos": [
+  "Construction Site Safety (css)",
+  "PPE Combined Model v8 (Roboflow), filtrado a guantes y lentes (gl)",
+  "PPE detection de testcasque, Roboflow, CC BY 4.0 (tc)",
+  "PPE Detection de PR Workspace, Roboflow, CC BY 4.0 (pr)",
+  "PPE de roseinwwhite, Roboflow, CC BY 4.0 (rb)",
+  "No_Safety_Goggles de Astoria, Roboflow, CC BY 4.0 (ns)"
+ ],
+ "limitaciones": [
+  "Equipo menos fiable: en la prueba externa confunde lentes claros con ausencia de lentes.",
+  "Prueba externa pequena (110 recortes); incluye algunas gafas de sol o comunes.",
+  "Dominio construccion/fabrica, la escena de mina es simulada.",
+  "Hay rostros en los recortes: no se publican en el repositorio."
+ ],
+ "uso_previsto": "demostracion academica; no usar para decisiones de seguridad reales"
+}

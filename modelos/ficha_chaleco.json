@@ -1,0 +1,91 @@
+{
+ "nombre": "cnn_chaleco",
+ "version": "1.0",
+ "equipo": "chaleco",
+ "fecha": "2026-12-13",
+ "archivo": "cnn_chaleco.pt",
+ "tarea": "clasificar un recorte del equipo como 'con' (0) o 'sin' (1)",
+ "salida": "prob_sin (0 a 1); umbral 0.5",
+ "entrada": {
+  "lado": 96,
+  "canales": 3,
+  "formato": "recorte RGB del equipo, reescalado a lado x lado"
+ },
+ "arquitectura": "CNN de 4 bloques (Conv-BN-ReLU-MaxPool), 16-32-64-64 filtros, promedio global y capa lineal",
+ "entrenamiento": {
+  "epocas": 12,
+  "optimizador": "AdamW lr 2e-3",
+  "semilla_modelo_entregado": 1,
+  "semillas_probadas": [
+   1,
+   2,
+   3
+  ],
+  "aumento": "volteo, brillo/contraste, escala de grises 30%",
+  "perdida": "BCE con peso de clase",
+  "seleccion": "mejor promedio de recall con/sin en valid"
+ },
+ "particion": "por grupo/escena, sin fugas entre train, valid y test; valid y test equilibrados con=sin",
+ "metrica_principal": "recall de 'sin' (dar por correcto un equipo ausente es el error costoso)",
+ "metricas_modelo_entregado": {
+  "valid": {
+   "n": 640,
+   "acc": 0.8578125,
+   "recall_sin": 0.8875,
+   "recall_con": 0.828125
+  },
+  "test": {
+   "n": 640,
+   "acc": 0.9015625,
+   "recall_sin": 0.909375,
+   "recall_con": 0.89375
+  }
+ },
+ "metricas_promedio_3_semillas": {
+  "valid": {
+   "acc": {
+    "media": 0.864,
+    "desv": 0.005
+   },
+   "recall_sin": {
+    "media": 0.894,
+    "desv": 0.007
+   },
+   "recall_con": {
+    "media": 0.834,
+    "desv": 0.005
+   },
+   "n": 640
+  },
+  "test": {
+   "acc": {
+    "media": 0.904,
+    "desv": 0.005
+   },
+   "recall_sin": {
+    "media": 0.912,
+    "desv": 0.014
+   },
+   "recall_con": {
+    "media": 0.896,
+    "desv": 0.005
+   },
+   "n": 640
+  }
+ },
+ "fuentes_de_datos": [
+  "Construction Site Safety (css)",
+  "PPE Combined Model v8 (Roboflow), filtrado a guantes y lentes (gl)",
+  "PPE detection de testcasque, Roboflow, CC BY 4.0 (tc)",
+  "PPE Detection de PR Workspace, Roboflow, CC BY 4.0 (pr)",
+  "PPE de roseinwwhite, Roboflow, CC BY 4.0 (rb)",
+  "No_Safety_Goggles de Astoria, Roboflow, CC BY 4.0 (ns)"
+ ],
+ "limitaciones": [
+  "Datos de obra y fabrica, no de mina (cambio de dominio).",
+  "'No Safety Jacket' se trato como chaleco ausente.",
+  "Dominio construccion/fabrica, la escena de mina es simulada.",
+  "Hay rostros en los recortes: no se publican en el repositorio."
+ ],
+ "uso_previsto": "demostracion academica; no usar para decisiones de seguridad reales"
+}
